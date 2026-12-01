@@ -16,187 +16,6 @@ const files = {
 };
 
 // =====================================================
-// LICENSE UI CONTROLLER
-// =====================================================
-
-function formatLicenseDate(freeLimit) {
-  if (!freeLimit) {
-    return "-";
-  }
-
-  const date = new Date(
-    freeLimit.year,
-
-    freeLimit.month - 1,
-
-    freeLimit.day,
-  );
-
-  return date
-
-    .toLocaleDateString(
-      "id-ID",
-
-      {
-        day: "2-digit",
-
-        month: "long",
-
-        year: "numeric",
-      },
-    )
-
-    .toUpperCase();
-}
-
-// =====================================================
-// UPDATE LICENSE STATUS UI
-// =====================================================
-
-function updateLicenseStatusUI() {
-  const status = GTRuntime.getStatus();
-
-  const card = document.getElementById("licenseStatusCard");
-
-  const planElement = document.getElementById("licensePlan");
-
-  const userIdElement = document.getElementById("licenseUserId");
-
-  const infoElement = document.getElementById("licenseAccessInfo");
-
-  if (!card) {
-    return;
-  }
-
-  // =============================================
-  // GLOBAL STATUS DATA
-  // =============================================
-
-  card.dataset.plan = status.plan || "NONE";
-
-  card.dataset.authority = status.authority || "NONE";
-
-  if (userIdElement) {
-    userIdElement.innerText = status.userId || "-";
-  }
-
-  // =============================================
-  // VIP LORD
-  // OWNER / SOVEREIGN ACCOUNT
-  // =============================================
-
-  if (status.plan === "VIP_LORD") {
-    if (planElement) {
-      planElement.innerText = "👑 VIP LORD";
-    }
-
-    if (infoElement) {
-      infoElement.innerText =
-        `${status.accountName || "KANGODING.ORG"} • ` +
-        `${status.authority || "SOVEREIGN"} • ` +
-        `PERMANENT ACCESS`;
-    }
-
-    return;
-  }
-
-  // =============================================
-  // VIP LIFETIME
-  // CUSTOMER PREMIUM ACCOUNT
-  // =============================================
-
-  if (status.plan === "VIP_LIFETIME") {
-    if (planElement) {
-      planElement.innerText = "◆ VIP LIFETIME";
-    }
-
-    if (infoElement) {
-      infoElement.innerText =
-        `${status.accountName || "VIP MEMBER"} • ` +
-        `PERMANENT ACCESS • NO EXPIRATION`;
-    }
-
-    return;
-  }
-
-  // =============================================
-  // FREE ACCESS
-  // =============================================
-
-  if (status.plan === "FREE_ACCESS") {
-    if (planElement) {
-      planElement.innerText = "FREE ACCESS";
-    }
-
-    if (infoElement) {
-      infoElement.innerText = "";
-    }
-
-    return;
-  }
-
-  // =============================================
-  // FREE EXPIRED
-  // =============================================
-
-  if (status.plan === "FREE_EXPIRED") {
-    if (planElement) {
-      planElement.innerText = "ACCESS EXPIRED";
-    }
-
-    if (infoElement) {
-      infoElement.innerText = "VIP LIFETIME ACCESS REQUIRED";
-    }
-
-    return;
-  }
-
-  // =============================================
-  // NOT AUTHORIZED
-  // INITIAL STATE
-  // =============================================
-
-  if (planElement) {
-    planElement.innerText = "NOT AUTHORIZED";
-  }
-
-  if (infoElement) {
-    infoElement.innerText = "PROCESS DAILY CASH TO VERIFY ACCESS";
-  }
-}
-// =====================================================
-// SHOW EXPIRED ACCESS SCREEN
-// =====================================================
-
-function showExpiredAccessScreen() {
-  const status = GTRuntime.getStatus();
-
-  const screen = document.getElementById("licenseAccessScreen");
-
-  const userIdElement = document.getElementById("expiredUserId");
-
-  const expiredDateElement = document.getElementById("expiredDate");
-
-  if (!screen) {
-    return;
-  }
-
-  if (userIdElement) {
-    userIdElement.innerText = status.userId || "-";
-  }
-
-  if (expiredDateElement) {
-    expiredDateElement.innerText = formatLicenseDate(status.freeLimit);
-  }
-
-  screen.classList.add("show");
-
-  screen.setAttribute("aria-hidden", "false");
-
-  document.body.style.overflow = "hidden";
-}
-
-// =====================================================
 // LOADING
 // =====================================================
 
@@ -527,44 +346,6 @@ async function runProcess() {
     const dailyRows = await readExcel(files.dailyCash);
 
     // ==========================================
-    // RUNTIME LICENSE AUTHORIZATION
-    // DAILY CASH A2 = USER ID
-    // ==========================================
-
-    const runtimeAccess = GTRuntime.authorize(dailyRows);
-
-    console.log("GT RUNTIME ACCESS:", runtimeAccess);
-
-    updateLicenseStatusUI();
-
-    // ==========================================
-    // ACCESS DENIED
-    // ==========================================
-
-    if (!runtimeAccess.ok) {
-      hideLoading();
-
-      if (runtimeAccess.reason === "FREE_ACCESS_EXPIRED") {
-        showExpiredAccessScreen();
-      } else if (runtimeAccess.reason === "USER_ID_NOT_FOUND") {
-        alert(
-          "USER ID NOT FOUND.\n\n" +
-            "Pastikan User ID tersedia pada cell A2 Daily Cash Collection.",
-        );
-      } else {
-        alert("ACCESS DENIED.\n\n" + "Hubungi KANGODING.ORG.");
-      }
-
-      return;
-    }
-
-    // ==========================================
-    // ENGINE ACCESS GATE
-    // ==========================================
-
-    GTRuntime.assertEngineAccess();
-
-    // ==========================================
     // PROCESS DAILY CASH
     // ==========================================
 
@@ -590,6 +371,9 @@ async function runProcess() {
 
     GTEngine.parseSalesPerson(salesRows);
 
+    // Cocokkan return Daily Cash dengan MSR (idempotent)
+    if (GTEngine.matchReturns) GTEngine.matchReturns();
+
     // =========================
     // GENERATE SUMMARY
     // =========================
@@ -600,7 +384,6 @@ async function runProcess() {
       "Generating Summary...",
     );
 
-    GTRuntime.assertEngineAccess();
 
     const summary = GTEngine.generateSummary();
 

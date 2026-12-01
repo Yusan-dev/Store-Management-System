@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta name="gt-runtime" content="KANGODING.ORG:19002369:GTASS">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAA STORE SALES</title>
-<link rel="stylesheet" href="assets/css/dashboard.css?v=7">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=8">
 <style>
     .loading-overlay {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -42,7 +41,7 @@
             height: auto !important;
             padding: 15px !important;
         }
-        .top-action, .license-status-card {
+        .top-action {
             width: 100% !important;
         }
         .summary-card {
@@ -70,8 +69,6 @@
 
 <body>
 
-<div id="gt-runtime-anchor" data-owner="19002369" data-product="GTASS" hidden></div>
-
 <div class="container">
 
 <header class="topbar" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
@@ -83,22 +80,7 @@
             <span class="version global-version-badge" style="background:transparent; border:1px solid #FFDF00; color:#FFDF00; padding:4px 12px; font-weight:bold; border-radius:12px; font-size:12px; display: inline-block;">Version 1.0</span>
         </div>
     </div>
-    <div class="top-action">
-        <div id="licenseStatusCard" class="license-status-card" data-plan="NONE" style="background: #1e293b; border: 2px solid #334155; border-radius: 12px; padding: 16px 20px; color: #f8fafc; min-width: 250px;">
-            <div class="license-status-top" style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
-                <span class="license-status-dot" style="width:10px; height:10px; background:#64748b; border-radius:50%; display:inline-block;"></span>
-                <span id="licensePlan" style="font-weight:bold; font-size:14px; color:#f8fafc;">NOT AUTHORIZED</span>
-            </div>
-            <div class="license-status-info" style="display:flex; justify-content:space-between; gap:20px; font-size:13px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 12px;">
-                <span style="color:#94a3b8;">USER ID</span>
-                <strong id="licenseUserId" style="font-family:monospace; color:#ffffff;">-</strong>
-            </div>
-            <div class="license-status-footer">
-                <span id="licenseAccessInfo" style="font-size:11px; color:#94a3b8; letter-spacing: 0.5px;">PROCESS DAILY CASH TO VERIFY ACCESS</span>
-            </div>
-        </div>
-    </div>
-</header>
+    </header>
 
 <div class="main-layout" style="display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start;">
     
@@ -415,20 +397,12 @@
 
 <script src="libs/xlsx.full.min.js"></script>
 <script src="assets/js/engine.js?v=3"></script>
-<script src="assets/js/runtime.js"></script>
 <script src="assets/js/db-cache.js?v=7"></script>
-<script src="assets/js/process.js?v=28"></script>
-<script src="assets/js/summary.js?v=7"></script>
+<script src="assets/js/process.js?v=30"></script>
+<script src="assets/js/summary.js?v=8"></script>
 <script src="assets/js/export.js?v=7"></script>
 <script src="assets/js/print.js?v=7"></script>
 <script src="assets/js/modal.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    GTRuntime.boot();
-    updateLicenseStatusUI();
-});
-</script>
 
 <div id="printWatermark" class="print-watermark">
     <div class="print-watermark-brand">KANGODING.ORG</div>
@@ -635,51 +609,6 @@ function saveTargetsAndCloseModal() {
 }
 </script>
 
-<!-- ===================================== -->
-<!-- LICENSE ACCESS SCREEN -->
-<!-- ===================================== -->
-<div id="licenseAccessScreen" class="license-access-screen" aria-hidden="true">
-    <div class="license-access-panel">
-        <div class="license-access-brand">
-            <img src="img/logo.png" alt="KANGODING.ORG">
-            <div>
-                <strong>KANGODING.ORG</strong>
-                <span>MAA STORE SALES</span>
-            </div>
-        </div>
-        <div class="license-access-badge">FREE ACCESS ENDED</div>
-        <h1>LIFETIME ACCESS REQUIRED</h1>
-        <p class="license-access-description">
-            The Free Access period for this User ID has ended.
-            Upgrade to KANGODING.ORG VIP Lifetime Access to continue
-            using MAA STORE SALES.
-        </p>
-        <div class="license-access-details">
-            <div>
-                <span>USER ID</span>
-                <strong id="expiredUserId">-</strong>
-            </div>
-            <div>
-                <span>ACCESS PLAN</span>
-                <strong>FREE ACCESS</strong>
-            </div>
-            <div>
-                <span>FREE ACCESS ENDED</span>
-                <strong id="expiredDate">29 NOVEMBER 2026</strong>
-            </div>
-            <div>
-                <span>STATUS</span>
-                <strong>ACCESS EXPIRED</strong>
-            </div>
-        </div>
-        <div class="license-access-action">
-            <strong>CONTACT KANGODING.ORG</strong>
-            <span>ACTIVATE VIP LIFETIME ACCESS</span>
-        </div>
-        <div class="license-access-code">GT LICENSE &bull; 2309445 &bull; FREE_ACCESS_EXPIRED</div>
-    </div>
-</div>
-
 <div class="loading-overlay" id="loading">
     <div class="cool-spinner"></div>
     <div class="loading-text">PROCESSING DATA...</div>
@@ -729,16 +658,6 @@ function saveTargetsAndCloseModal() {
         const x = e.pageX - slider.offsetLeft;
         const walk = (x - startX) * 2; // scroll speed multiplier
         slider.scrollLeft = scrollLeft - walk;
-    });
-</script>
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const globalUserId = localStorage.getItem("gt_global_user_id");
-        if (globalUserId) {
-            const uidEl = document.getElementById("licenseUserId");
-            if (uidEl) uidEl.innerText = globalUserId;
-        }
     });
 </script>
     <script src="../../libs/Chart.min.js"></script>

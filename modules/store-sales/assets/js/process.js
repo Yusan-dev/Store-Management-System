@@ -1,59 +1,3 @@
-// =====================================================
-// LICENSE UI FUNCTIONS
-// =====================================================
-function formatLicenseDate(freeLimit) {
-  if (!freeLimit) return "-";
-  const date = new Date(freeLimit.year, freeLimit.month - 1, freeLimit.day);
-  return date
-    .toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    })
-    .toUpperCase();
-}
-
-function updateLicenseStatusUI() {
-  const status = GTRuntime.getStatus();
-  const card = document.getElementById("licenseStatusCard");
-  const planElement = document.getElementById("licensePlan");
-  const userIdElement = document.getElementById("licenseUserId");
-  const infoElement = document.getElementById("licenseAccessInfo");
-  if (!card) return;
-  card.dataset.plan = status.plan || "NONE";
-  card.dataset.authority = status.authority || "NONE";
-  if (userIdElement) userIdElement.innerText = status.userId || "-";
-
-  if (status.plan === "VIP_LORD") {
-    if (planElement) planElement.innerText = "👑 VIP LORD";
-    if (infoElement)
-      infoElement.innerText = `${status.accountName || "KANGODING.ORG"} • ${status.authority || "SOVEREIGN"} • PERMANENT ACCESS`;
-    return;
-  }
-  if (status.plan === "VIP_LIFETIME") {
-    if (planElement) planElement.innerText = "◆ VIP LIFETIME";
-    if (infoElement)
-      infoElement.innerText = `${status.accountName || "VIP MEMBER"} • PERMANENT ACCESS • NO EXPIRATION`;
-    return;
-  }
-  if (status.plan === "FREE_ACCESS") {
-    if (planElement) planElement.innerText = "FREE ACCESS";
-    if (infoElement) {
-      infoElement.innerText = "";
-    }return;
-  }
-  if (status.plan === "FREE_EXPIRED") {
-    if (planElement) planElement.innerText = "ACCESS EXPIRED";
-    if (infoElement) infoElement.innerText = "VIP LIFETIME ACCESS REQUIRED";
-    return;
-  }
-  if (planElement) planElement.innerText = "NOT AUTHORIZED";
-  if (infoElement)
-    infoElement.innerText = "PROCESS DAILY CASH TO VERIFY ACCESS";
-}
-
-// =====================================================
-
 const files = {
   msr: null,
   target: null,
@@ -220,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         GTEngine.parseDailyCash(dailyCashData);
         GTEngine.parseMSR(msrData);
         GTEngine.parseSalesPerson(advOrdData);
+        if (GTEngine.matchReturns) GTEngine.matchReturns();
       }
 
       // targetData bisa null (jalur modal SET MONTHLY TARGETS) ->

@@ -2579,68 +2579,6 @@ function escapePrintHTML(value) {
 }
 
 // =====================================================
-// GET PRINT LICENSE INFORMATION
-// =====================================================
-
-function getPrintLicenseInfo() {
-  const status = GTRuntime.getStatus();
-
-  let planLabel = "NOT AUTHORIZED";
-
-  let accessLabel = "ACCESS DENIED";
-
-  if (status.plan === "VIP_LIFETIME") {
-    planLabel = "VIP LIFETIME";
-
-    accessLabel = "AUTHORIZED • PERMANENT ACCESS";
-  } else if (status.plan === "FREE_ACCESS") {
-    planLabel = "FREE ACCESS";
-
-    const freeLimit = status.freeLimit;
-
-    if (freeLimit) {
-      const limitDate = new Date(
-        freeLimit.year,
-
-        freeLimit.month - 1,
-
-        freeLimit.day,
-      );
-
-      const formattedDate = limitDate
-        .toLocaleDateString(
-          "id-ID",
-
-          {
-            day: "2-digit",
-
-            month: "long",
-
-            year: "numeric",
-          },
-        )
-        .toUpperCase();
-
-      accessLabel = ``;
-    } else {
-      accessLabel = "AUTHORIZED";
-    }
-  } else if (status.plan === "FREE_EXPIRED") {
-    planLabel = "FREE ACCESS";
-
-    accessLabel = "ACCESS EXPIRED";
-  }
-
-  return {
-    userId: status.userId || "-",
-
-    plan: planLabel,
-
-    access: accessLabel,
-  };
-}
-
-// =====================================================
 // BUILD PRINT SUMMARY
 // =====================================================
 
@@ -2661,7 +2599,6 @@ function buildPrintSummary(summary) {
       ? Math.round(Number(total.sales || 0) / staffOnly.length)
       : 0;
 
-  const licenseInfo = getPrintLicenseInfo();
 
   const cards = [
     {
@@ -2687,21 +2624,6 @@ function buildPrintSummary(summary) {
     {
       label: "AVG SALES / STAFF",
       value: `${money(avgSales)}`,
-    },
-
-    {
-      label: "ACCOUNT ID",
-      value: licenseInfo.userId,
-    },
-
-    {
-      label: "LICENSE PLAN",
-      value: licenseInfo.plan,
-    },
-
-    {
-      label: "ACCESS STATUS",
-      value: licenseInfo.access,
     },
   ];
 
@@ -3044,7 +2966,6 @@ function buildStaffPerformancePrintReport() {
     },
   );
 
-  const licenseInfo = getPrintLicenseInfo();
 
   printRoot.innerHTML = `
 
@@ -3086,20 +3007,6 @@ function buildStaffPerformancePrintReport() {
     PERIOD •
     ${escapePrintHTML(periodLabel)}
 </span>
-    <span>
-        ACCOUNT ID •
-        ${escapePrintHTML(licenseInfo.userId)}
-    </span>
-
-    <span>
-        LICENSE •
-        ${escapePrintHTML(licenseInfo.plan)}
-    </span>
-
-    <span>
-        ACCESS •
-        ${escapePrintHTML(licenseInfo.access)}
-    </span>
 
     <span>
         REPORT ID • 19002369
@@ -3197,8 +3104,6 @@ function buildStaffPerformancePrintReport() {
 // =====================================================
 
 function printStaffPerformanceReport() {
-  GTRuntime.assertPrintAccess();
-
   const reportReady = buildStaffPerformancePrintReport();
 
   if (!reportReady) {

@@ -42,13 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
         container.appendChild(footer);
     }
 
-    // 3. Apply Global User ID
-    const globalUserId = localStorage.getItem("gt_global_user_id");
-    if (globalUserId) {
-        const uidEl = document.getElementById("licenseUserId");
-        if (uidEl) uidEl.innerText = globalUserId;
-    }
-
     // 4. Drag to Scroll Feature (For all scrollable areas)
     function enableDragToScroll(el) {
         let isDown = false;

@@ -5,11 +5,6 @@
 
 <head>
 
-<meta
-    name="gt-runtime"
-    content="KANGODING.ORG:23029445:GTASS"
->
-
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,19 +15,11 @@ MAA AUTO SALES STAFF
 
 </title>
 
-<link rel="stylesheet" href="assets/css/dashboard.css?v=19">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=20">
 
 </head>
 
 <body>
-
-<div
-    id="gt-runtime-anchor"
-    data-owner="23029445"
-    data-product="GTASS"
-    hidden
-></div>
-
 
 <div class="container">
 
@@ -45,22 +32,7 @@ MAA AUTO SALES STAFF
             <span class="version global-version-badge" style="background:transparent; border:1px solid #FFDF00; color:#FFDF00; padding:4px 12px; font-weight:bold; border-radius:12px; font-size:12px; display: inline-block;">Version 1.0</span>
         </div>
     </div>
-    <div class="top-action">
-        <div id="licenseStatusCard" class="license-status-card" data-plan="NONE" style="background: #1e293b; border: 2px solid #334155; border-radius: 12px; padding: 16px 20px; color: #f8fafc; min-width: 250px;">
-            <div class="license-status-top" style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
-                <span class="license-status-dot" style="width:10px; height:10px; background:#64748b; border-radius:50%; display:inline-block;"></span>
-                <span id="licensePlan" style="font-weight:bold; font-size:14px; color:#f8fafc;">NOT AUTHORIZED</span>
-            </div>
-            <div class="license-status-info" style="display:flex; justify-content:space-between; gap:20px; font-size:13px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 12px;">
-                <span style="color:#94a3b8;">USER ID</span>
-                <strong id="licenseUserId" style="font-family:monospace; color:#ffffff;">-</strong>
-            </div>
-            <div class="license-status-footer">
-                <span id="licenseAccessInfo" style="font-size:11px; color:#94a3b8; letter-spacing: 0.5px;">PROCESS DAILY CASH TO VERIFY ACCESS</span>
-            </div>
-        </div>
-    </div>
-</header>
+    </header>
 
 
 <h2>
@@ -1085,25 +1057,13 @@ Initializing Engine...
 
 <script src="assets/js/engine.js?v=8"></script>
 
-<script src="assets/js/runtime.js?v=2"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="assets/js/summary.js?v=39"></script>
+<script src="assets/js/summary.js?v=40"></script>
 <script src="../../libs/Chart.min.js"></script>
 <script src="../../libs/chartjs-plugin-datalabels.min.js"></script>
-<script src="assets/js/process.js?v=6"></script>
+<script src="assets/js/process.js?v=8"></script>
 
 <script src="assets/js/modal.js?v=2"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    GTRuntime.boot();
-
-    updateLicenseStatusUI();
-
-});
-</script>
 
 <div id="printWatermark" class="print-watermark">
 
@@ -1121,158 +1081,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- HANYA DIGUNAKAN SAAT PRINT -->
 <!-- ===================================== -->
 
-<!-- ===================================== -->
-<!-- LICENSE ACCESS SCREEN -->
-<!-- ===================================== -->
-
-<div
-    id="licenseAccessScreen"
-    class="license-access-screen"
-    aria-hidden="true"
->
-
-    <div class="license-access-panel">
-
-
-        <div class="license-access-brand">
-
-            <img
-                src="img/logo.png"
-                alt="KANGODING.ORG"
-            >
-
-
-            <div>
-
-                <strong>
-                    KANGODING.ORG
-                </strong>
-
-                <span>
-                    MAA SALES STAFF
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <div class="license-access-badge">
-
-            FREE ACCESS ENDED
-
-        </div>
-
-
-        <h1>
-
-            LIFETIME ACCESS REQUIRED
-
-        </h1>
-
-
-        <p class="license-access-description">
-
-            The Free Access period for this User ID has ended.
-            Upgrade to KANGODING.ORG VIP Lifetime Access to continue
-            using MAA SALES STAFF.
-
-        </p>
-
-
-        <div class="license-access-details">
-
-
-            <div>
-
-                <span>
-                    USER ID
-                </span>
-
-                <strong id="expiredUserId">
-                    -
-                </strong>
-
-            </div>
-
-
-            <div>
-
-                <span>
-                    ACCESS PLAN
-                </span>
-
-                <strong>
-                    FREE ACCESS
-                </strong>
-
-            </div>
-
-
-            <div>
-
-                <span>
-                    FREE ACCESS ENDED
-                </span>
-
-                <strong id="expiredDate">
-                    29 NOVEMBER 2026
-                </strong>
-
-            </div>
-
-
-            <div>
-
-                <span>
-                    STATUS
-                </span>
-
-                <strong>
-                    ACCESS EXPIRED
-                </strong>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="license-access-action">
-
-            <strong>
-                CONTACT KANGODING.ORG
-            </strong>
-
-            <span>
-                ACTIVATE VIP LIFETIME ACCESS
-            </span>
-
-        </div>
-
-
-        <div class="license-access-code">
-
-            GT LICENSE   2309445   FREE_ACCESS_EXPIRED
-
-        </div>
-
-
-    </div>
-
-</div>
-
 <div id="printReportRoot"></div>
 <script src="assets/js/db-cache.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const globalUserId = localStorage.getItem("gt_global_user_id");
-        if (globalUserId) {
-            const uidEl = document.getElementById("licenseUserId");
-            if (uidEl) uidEl.innerText = globalUserId;
-        }
-    });
-</script>
     <script src="../global.js?v=2"></script>
 </body>
 </html>
